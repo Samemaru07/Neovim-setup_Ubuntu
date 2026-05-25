@@ -321,3 +321,17 @@ map("i", "<C-z>", function()
         end,
     })
 end, opts)
+
+-- 16進数表示のトグル機能
+vim.api.nvim_create_user_command("HexToggle", function()
+    local is_hex = vim.b.is_hex or false
+    if is_hex then
+        -- 16進数から元に戻す
+        vim.cmd("%!xxd -r")
+        vim.b.is_hex = false
+    else
+        -- 16進数ダンプに変換する
+        vim.cmd("%!xxd")
+        vim.b.is_hex = true
+    end
+end, { desc = "Toggle Hex View" })

@@ -121,4 +121,48 @@ return {
             require("gitsigns").setup()
         end,
     },
+
+    -- REPL（部分実行）環境
+    {
+        "Vigemus/iron.nvim",
+        cmd = { "IronRepl", "IronRestart", "IronFocus", "IronHide" },
+        keys = {
+            { "<leader>ps", "<cmd>IronRepl<cr>", desc = "Start REPL" },
+            { "<leader>pr", "<cmd>IronRestart<cr>", desc = "Restart REPL" },
+            { "<leader>pf", "<cmd>IronFocus<cr>", desc = "Focus REPL" },
+            { "<leader>ph", "<cmd>IronHide<cr>", desc = "Hide REPL" },
+        },
+        config = function()
+            local iron = require("iron.core")
+            iron.setup({
+                config = {
+                    -- 一時的なREPLバッファを使用
+                    scratch_repl = true,
+                    repl_definition = {
+                        python = {
+                            -- Anacondaの環境に入っていれば、その環境のPythonが呼ばれる
+                            command = { "python" },
+                        },
+                    },
+                    -- 画面右側に縦分割でREPLを開く（幅40）
+                    repl_open_cmd = require("iron.view").split.vertical.botright(80),
+                },
+                -- キーバインドの設定
+                keymaps = {
+                    send_motion = "<space>sc",
+                    visual_send = "<space>sc",
+                    send_file = "<space>sf",
+                    send_line = "<space>sl",
+                    cr = "<space>s<cr>",
+                    interrupt = "<space>s<space>",
+                    exit = "<space>sq",
+                    clear = "<space>cl",
+                },
+                highlight = {
+                    italic = true,
+                },
+                ignore_blank_lines = true,
+            })
+        end,
+    },
 }

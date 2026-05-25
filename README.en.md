@@ -319,23 +319,24 @@ Follow the same steps as WSL, starting from step 1: Set up SSH key authenticatio
 <details>
 <summary>Tools</summary>
 
-| Plugin                                                                                   | Description            |
-| ---------------------------------------------------------------------------------------- | ---------------------- |
-| [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim)                       | Fuzzy finder           |
-| [nvim-spectre](https://github.com/nvim-pack/nvim-spectre)                                | Search & replace UI    |
-| [conform.nvim](https://github.com/stevearc/conform.nvim)                                 | Formatter manager      |
-| [nvim-lint](https://github.com/mfussenegger/nvim-lint)                                   | Linter manager         |
-| [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim)                              | Git diff display       |
-| [nvim-dap](https://github.com/mfussenegger/nvim-dap)                                     | Debugger               |
-| [nvim-dap-ui](https://github.com/rcarriga/nvim-dap-ui)                                   | Debugger UI            |
-| [nvim-nio](https://github.com/nvim-neotest/nvim-nio)                                     | Async I/O              |
-| [nvim-dap-virtual-text](https://github.com/theHamsta/nvim-dap-virtual-text)              | Debug variable display |
-| [mason-nvim-dap.nvim](https://github.com/jay-babu/mason-nvim-dap.nvim)                   | Mason-DAP bridge       |
-| [neotest](https://github.com/nvim-neotest/neotest)                                       | Test runner            |
-| [FixCursorHold.nvim](https://github.com/antoinemadec/FixCursorHold.nvim)                 | CursorHold fix         |
-| [telescope-fzf-native.nvim](https://github.com/nvim-telescope/telescope-fzf-native.nvim) | Telescope speed boost  |
-| [plenary.nvim](https://github.com/nvim-lua/plenary.nvim)                                 | Lua utility library    |
-| [dressing.nvim](https://github.com/stevearc/dressing.nvim)                               | UI select enhancement  |
+| Plugin                                                                                   | Description                               |
+| ---------------------------------------------------------------------------------------- | ----------------------------------------- |
+| [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim)                       | Fuzzy finder                              |
+| [nvim-spectre](https://github.com/nvim-pack/nvim-spectre)                                | Search & replace UI                       |
+| [conform.nvim](https://github.com/stevearc/conform.nvim)                                 | Formatter manager                         |
+| [nvim-lint](https://github.com/mfussenegger/nvim-lint)                                   | Linter manager                            |
+| [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim)                              | Git diff display                          |
+| [nvim-dap](https://github.com/mfussenegger/nvim-dap)                                     | Debugger                                  |
+| [nvim-dap-ui](https://github.com/rcarriga/nvim-dap-ui)                                   | Debugger UI                               |
+| [nvim-nio](https://github.com/nvim-neotest/nvim-nio)                                     | Async I/O                                 |
+| [nvim-dap-virtual-text](https://github.com/theHamsta/nvim-dap-virtual-text)              | Debug variable display                    |
+| [mason-nvim-dap.nvim](https://github.com/jay-babu/mason-nvim-dap.nvim)                   | Mason-DAP bridge                          |
+| [neotest](https://github.com/nvim-neotest/neotest)                                       | Test runner                               |
+| [FixCursorHold.nvim](https://github.com/antoinemadec/FixCursorHold.nvim)                 | CursorHold fix                            |
+| [telescope-fzf-native.nvim](https://github.com/nvim-telescope/telescope-fzf-native.nvim) | Telescope speed boost                     |
+| [plenary.nvim](https://github.com/nvim-lua/plenary.nvim)                                 | Lua utility library                       |
+| [dressing.nvim](https://github.com/stevearc/dressing.nvim)                               | UI select enhancement                     |
+| [iron.nvim](https://github.com/Vigemus/iron.nvim)                                        | REPL (Interactive Evaluation Environment) |
 
 </details>
 
@@ -400,6 +401,15 @@ Follow the same steps as WSL, starting from step 1: Set up SSH key authenticatio
 | Tool   | Description                 |
 | ------ | --------------------------- |
 | paplay | Notification sound playback |
+
+</details>
+
+<details>
+<summary>Binary Analysis</summary>
+
+| Tool Name     | Description               |
+| ------------- | ------------------------- |
+| xxd (tinyxxd) | Hex dump and reverse tool |
 
 </details>
 
@@ -508,10 +518,10 @@ Follow the same steps as WSL, starting from step 1: Set up SSH key authenticatio
 <details>
 <summary>Terminal</summary>
 
-| Key              | Mode | Action                       |
-| ---------------- | ---- | ---------------------------- |
+| Key              | Mode | Action                         |
+| ---------------- | ---- | ------------------------------ |
 | `<C-g>`          | t    | Switch to Terminal-Normal mode |
-| `<C-Right/Left>` | t    | Move by word (right/left)    |
+| `<C-Right/Left>` | t    | Move by word (right/left)      |
 
 </details>
 
@@ -571,6 +581,40 @@ Follow the same steps as WSL, starting from step 1: Set up SSH key authenticatio
 | `<leader>cq` | n    | Change quotes to brackets                |
 | `<leader>z`  | n    | Highlight cursor position                |
 | `<leader>rr` | n    | Reload Neovim config                     |
+
+</details>
+
+<details>
+<summary>REPL (Interactive Evaluation Environment / iron.nvim)</summary>
+
+| Key               | Mode | Action                                 |
+| ----------------- | ---- | -------------------------------------- |
+| `<leader>ps`      | n    | Start REPL (split window on the right) |
+| `<leader>pr`      | n    | Restart REPL                           |
+| `<leader>pf`      | n    | Move focus to the REPL window          |
+| `<leader>ph`      | n    | Hide REPL window temporarily           |
+| `<space>sl`       | n    | Send current line to REPL              |
+| `<space>sc`       | n, v | Send selected range / motion to REPL   |
+| `<space>sf`       | n    | Send entire file to REPL               |
+| `<space>sq`       | n    | Exit REPL                              |
+| `<space>cl`       | n    | Clear REPL screen                      |
+| `<space>s<cr>`    | n    | Send Enter (CR) to REPL                |
+| `<space>s<space>` | n    | Interrupt current process              |
+
+> **📌 Note**: `<space>` is explicitly mapped to the spacebar in the configuration (functions the same as `<leader>`).
+
+</details>
+
+<details>
+<summary>Binary / Hex Dump Analysis</summary>
+
+Keymaps are not set due to low usage frequency. Call these operations from the command line mode (`:`).
+
+| Command      | Mode | Action                                                 |
+| ------------ | ---- | ------------------------------------------------------ |
+| `:HexToggle` | c    | Toggle between hex dump and original view (Custom Cmd) |
+| `:%!xxd`     | c    | Convert to hex dump (Vim built-in function)            |
+| `:%!xxd -r`  | c    | Restore original data from hex dump (Vim built-in)     |
 
 </details>
 

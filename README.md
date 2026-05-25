@@ -319,23 +319,24 @@ WSLの手順 1. 公開鍵認証 (GitHub) ~ の設定と同様に。
 <details>
 <summary>ツール</summary>
 
-| プラグイン名                                                                             | 説明               |
-| ---------------------------------------------------------------------------------------- | ------------------ |
-| [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim)                       | ファジーファインダ |
-| [nvim-spectre](https://github.com/nvim-pack/nvim-spectre)                                | 検索置換UI         |
-| [conform.nvim](https://github.com/stevearc/conform.nvim)                                 | フォーマッタ管理   |
-| [nvim-lint](https://github.com/mfussenegger/nvim-lint)                                   | Linter管理         |
-| [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim)                              | Git差分表示        |
-| [nvim-dap](https://github.com/mfussenegger/nvim-dap)                                     | デバッガ           |
-| [nvim-dap-ui](https://github.com/rcarriga/nvim-dap-ui)                                   | デバッガUI         |
-| [nvim-nio](https://github.com/nvim-neotest/nvim-nio)                                     | 非同期I/O          |
-| [nvim-dap-virtual-text](https://github.com/theHamsta/nvim-dap-virtual-text)              | デバッグ変数表示   |
-| [mason-nvim-dap.nvim](https://github.com/jay-babu/mason-nvim-dap.nvim)                   | Mason-DAP連携      |
-| [neotest](https://github.com/nvim-neotest/neotest)                                       | テストランナー     |
-| [FixCursorHold.nvim](https://github.com/antoinemadec/FixCursorHold.nvim)                 | CursorHold修正     |
-| [telescope-fzf-native.nvim](https://github.com/nvim-telescope/telescope-fzf-native.nvim) | Telescope高速化    |
-| [plenary.nvim](https://github.com/nvim-lua/plenary.nvim)                                 | Lua関数ライブラリ  |
-| [dressing.nvim](https://github.com/stevearc/dressing.nvim)                               | UI選択拡張         |
+| プラグイン名                                                                             | 説明                   |
+| ---------------------------------------------------------------------------------------- | ---------------------- |
+| [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim)                       | ファジーファインダ     |
+| [nvim-spectre](https://github.com/nvim-pack/nvim-spectre)                                | 検索置換UI             |
+| [conform.nvim](https://github.com/stevearc/conform.nvim)                                 | フォーマッタ管理       |
+| [nvim-lint](https://github.com/mfussenegger/nvim-lint)                                   | Linter管理             |
+| [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim)                              | Git差分表示            |
+| [nvim-dap](https://github.com/mfussenegger/nvim-dap)                                     | デバッガ               |
+| [nvim-dap-ui](https://github.com/rcarriga/nvim-dap-ui)                                   | デバッガUI             |
+| [nvim-nio](https://github.com/nvim-neotest/nvim-nio)                                     | 非同期I/O              |
+| [nvim-dap-virtual-text](https://github.com/theHamsta/nvim-dap-virtual-text)              | デバッグ変数表示       |
+| [mason-nvim-dap.nvim](https://github.com/jay-babu/mason-nvim-dap.nvim)                   | Mason-DAP連携          |
+| [neotest](https://github.com/nvim-neotest/neotest)                                       | テストランナー         |
+| [FixCursorHold.nvim](https://github.com/antoinemadec/FixCursorHold.nvim)                 | CursorHold修正         |
+| [telescope-fzf-native.nvim](https://github.com/nvim-telescope/telescope-fzf-native.nvim) | Telescope高速化        |
+| [plenary.nvim](https://github.com/nvim-lua/plenary.nvim)                                 | Lua関数ライブラリ      |
+| [dressing.nvim](https://github.com/stevearc/dressing.nvim)                               | UI選択拡張             |
+| [iron.nvim](https://github.com/Vigemus/iron.nvim)                                        | REPL（対話型評価環境） |
 
 </details>
 
@@ -400,6 +401,15 @@ WSLの手順 1. 公開鍵認証 (GitHub) ~ の設定と同様に。
 | ツール名 | 説明       |
 | -------- | ---------- |
 | paplay   | 通知音再生 |
+
+</details>
+
+<details>
+<summary>バイナリ解析</summary>
+
+| ツール名      | 説明                     |
+| ------------- | ------------------------ |
+| xxd (tinyxxd) | 16進数ダンプ・復元ツール |
 
 </details>
 
@@ -571,6 +581,40 @@ WSLの手順 1. 公開鍵認証 (GitHub) ~ の設定と同様に。
 | `<leader>cq` | n      | 引用符を括弧に変更            |
 | `<leader>z`  | n      | カーソル位置を強調表示        |
 | `<leader>rr` | n      | Neovim設定リロード            |
+
+</details>
+
+<details>
+<summary>REPL (対話型評価環境 / iron.nvim)</summary>
+
+| キー              | モード | 動作                               |
+| ----------------- | ------ | ---------------------------------- |
+| `<leader>ps`      | n      | REPLを起動 (右側に分割表示)        |
+| `<leader>pr`      | n      | REPLを再起動                       |
+| `<leader>pf`      | n      | REPLの画面にフォーカスを移動       |
+| `<leader>ph`      | n      | REPLを一時非表示                   |
+| `<space>sl`       | n      | カーソル行のコードを送信           |
+| `<space>sc`       | n, v   | 選択範囲・モーションのコードを送信 |
+| `<space>sf`       | n      | ファイル全体を送信                 |
+| `<space>sq`       | n      | REPLを終了                         |
+| `<space>cl`       | n      | REPLの画面をクリア                 |
+| `<space>s<cr>`    | n      | Enter (CR) を送信                  |
+| `<space>s<space>` | n      | 処理を中断 (Interrupt)             |
+
+> **📌 Note**: `<space>` は設定上で明示的にスペースキーに割り当てられています（`<leader>` と同じキーになります）。
+
+</details>
+
+<details>
+<summary>バイナリ・16進数ダンプ解析</summary>
+
+頻度が低いためキーマップは設定せず、コマンドモード（`:`）から呼び出します。
+
+| コマンド     | モード | 動作                                            |
+| ------------ | ------ | ----------------------------------------------- |
+| `:HexToggle` | c      | 16進数ダンプと元の表示を切り替え (独自コマンド) |
+| `:%!xxd`     | c      | 16進数ダンプに変換 (Vim標準機能)                |
+| `:%!xxd -r`  | c      | 16進数ダンプから元のデータに復元 (Vim標準機能)  |
 
 </details>
 

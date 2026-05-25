@@ -77,7 +77,7 @@ install_apt() {
     sudo apt-get update
 
     echo "Installing core tools..."
-    sudo apt-get install -y git curl wget unzip tar gzip build-essential zsh
+    sudo apt-get install -y git curl wget unzip tar gzip build-essential zsh xxd
 
     if [ "$IS_WSL" = true ]; then
         echo "Installing WSL-specific packages..."
@@ -126,7 +126,7 @@ install_pacman() {
         xclip wl-clipboard \
         python python-pip \
         go rustup perl php composer pandoc \
-        shellcheck shfmt ghdl clang pgformatter chktex
+        shellcheck shfmt ghdl clang pgformatter chktex tinyxxd
 
     # LaTeX (任意)
     read -rp "Do you want to install LaTeX (TeX Live)? This is large. (y/N) " -n 1

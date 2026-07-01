@@ -5,4 +5,5 @@ require("lazy").setup({
     { import = "plugins.tools" },
     { import = "plugins.completion" },
     { import = "plugins.lang" },
+    { import = "plugins.jupyter" },
 })

@@ -42,7 +42,7 @@ return {
             vim.g.molten_wrap_output = true
             vim.g.molten_virt_text_output = true
             vim.g.molten_virt_lines_off_by_1 = true
-            vim.g.molten_output_win_max_height = 20
+            vim.g.molten_output_win_max_height = 45
         end,
         config = function()
             local map = vim.keymap.set
@@ -71,11 +71,52 @@ return {
         opts = {
             backend = "kitty",
             max_width = 100,
-            max_height = 12,
+            max_height = 40,
             max_height_window_percentage = math.huge,
             max_width_window_percentage = math.huge,
             window_overlap_clear_enabled = true,
             window_overlap_clear_ft_ignore = { "cmp_menu", "cmp_docs", "" },
+        },
+    },
+
+    {
+        "GCBallesteros/NotebookNavigator.nvim",
+        ft = { "python" },
+        dependencies = {
+            "echasnovski/mini.comment", -- セルのコメントアウト機能に使用
+        },
+        keys = {
+            {
+                "]h",
+                function()
+                    require("notebook-navigator").move_cell("d")
+                end,
+                desc = "次のセルへ移動",
+            },
+            {
+                "[h",
+                function()
+                    require("notebook-navigator").move_cell("u")
+                end,
+                desc = "前のセルへ移動",
+            },
+            {
+                "<localleader>mc",
+                function()
+                    require("notebook-navigator").run_cell()
+                end,
+                desc = "現在のセルを実行",
+            },
+            {
+                "<localleader>mC",
+                function()
+                    require("notebook-navigator").run_and_move()
+                end,
+                desc = "現在のセルを実行し次のセルへ移動",
+            },
+        },
+        opts = {
+            repl_provider = "molten", -- 実行バックエンドとしてmolten-nvimを使用
         },
     },
 }

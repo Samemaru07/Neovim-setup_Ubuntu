@@ -14,6 +14,7 @@ vim.opt.rtp:prepend(lazypath)
 math.randomseed(os.time())
 
 vim.g.mapleader = " "
+vim.g.maplocalleader = ","
 
 require("core.options")
 require("core.keymaps")
@@ -84,5 +85,3 @@ if vim.fn.has("wsl") == 1 then
         cache_enabled = 0,
     }
 end
-
-vim.g.maplocalleader = ","

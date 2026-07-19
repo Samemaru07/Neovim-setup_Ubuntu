@@ -6,4 +6,6 @@ require("lazy").setup({
     { import = "plugins.completion" },
     { import = "plugins.lang" },
     { import = "plugins.jupyter" },
+}, {
+    rocks = { enabled = false }, -- image.nvimはmagick_cli（システムのImageMagick CLI）を使うためluarocksは不要
 })
